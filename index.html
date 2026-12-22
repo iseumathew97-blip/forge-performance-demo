@@ -44,6 +44,9 @@ nav.main a{text-decoration:none;color:#c8cace;padding:8px 12px;border-radius:6px
 nav.main a.on{color:#fff}
 nav.main a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--red);border-radius:2px}
 .topcta{display:flex;gap:8px}
+.sp{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}
+.sp i{position:absolute;left:0;top:0;height:3px;width:var(--sp,0%);background:linear-gradient(90deg,var(--red),var(--gold))}
+.sp svg{position:absolute;top:-8px;left:calc(var(--sp,0%) - 10px);width:20px;height:19px}
 .banner{background:var(--red);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
 .banner a{color:#fff}
 @media(max-width:560px){.logo{font-size:18px;gap:8px}.logo i{width:30px;height:30px;font-size:13px}.logo span{white-space:nowrap}.topcta #loginBtn{display:none}nav.main a.mob{display:block}}
@@ -52,6 +55,7 @@ nav.main a.mob{display:none}
 </style>
 <div class="banner">New Year offer: start by Jan 15 and the $100 setup fee is waived. <a href="#" data-cal>Book your intro call</a></div>
 <header class="top">
+<div class="sp" aria-hidden="true"><i></i><svg viewBox="0 0 20 19"><rect x="0" y="5" width="4" height="9" rx="1" fill="#f2b84b"/><rect x="16" y="5" width="4" height="9" rx="1" fill="#f2b84b"/><rect x="4" y="8" width="12" height="3" fill="#f2b84b"/></svg></div>
 <div class="wrap">
 <a class="logo" href="#home"><i>FP</i><span>FORGE <b>PERFORMANCE</b></span></a>
 <nav class="main" aria-label="Main">
@@ -68,6 +72,15 @@ nav.main a.mob{display:none}
 @keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 110%,rgba(224,57,45,.35),transparent 60%),#0e0f11}
 #sparks{position:absolute;inset:0;width:100%;height:100%}
+.bb2{display:block;width:240px;margin:0 auto 18px;opacity:.55;animation:press 3.6s ease-in-out infinite}
+@keyframes press{0%,100%{translate:0 40px}45%,55%{translate:0 -40px}}
+.ecg{position:absolute;left:0;right:0;bottom:24px;width:100%;height:90px;pointer-events:none}
+.ecg path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ecg .base{stroke:rgba(224,57,45,.18)}
+.ecg .pulse{stroke:var(--red2);stroke-dasharray:260 1740;stroke-dashoffset:2000;animation:ecg 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(255,90,60,.8))}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.beat{animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,40%,100%{scale:1}8%{scale:1.06}16%{scale:1}24%{scale:1.04}}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:72px}
 .hero h1{font-size:clamp(48px,7vw,92px)}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:wordUp .7s cubic-bezier(.2,.8,.2,1) forwards}
@@ -87,26 +100,29 @@ nav.main a.mob{display:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,57,45,.6)}70%{box-shadow:0 0 0 16px rgba(224,57,45,0)}100%{box-shadow:0 0 0 0 rgba(224,57,45,0)}}
 .marq{border-block:1px solid var(--line);background:#121316;overflow:hidden;white-space:nowrap;padding:14px 0}
 .marq div{display:inline-block;animation:marq 30s linear infinite;font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#8d9096}
-.marq span{margin:0 28px}.marq span b{color:var(--red)}
+.marq span{margin:0 22px}.marq span b{color:var(--red)}
+.marq i{display:inline-block;vertical-align:-4px}.marq i svg{width:24px;height:24px;fill:none;stroke:var(--red2);stroke-width:2}.marq i.h svg{animation:hb 1.2s ease-in-out infinite}
+@keyframes hb{0%,60%,100%{scale:1}15%{scale:1.25}30%{scale:1.05}}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.herocard{max-width:420px;transform:none}}
 </style>
 <section class="page" id="p-home">
 <div class="hero">
 <canvas id="sparks" aria-hidden="true"></canvas>
+<svg class="ecg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path class="base" pathLength="2000" d="M0 55 L280 55 L300 55 L318 30 L336 55 L352 55 L366 10 L384 85 L400 40 L414 55 L640 55 L660 45 L680 62 L698 55 L900 55 L918 30 L936 55 L952 55 L966 10 L984 85 L1000 40 L1014 55 L1200 55"/><path class="pulse" pathLength="2000" d="M0 55 L280 55 L300 55 L318 30 L336 55 L352 55 L366 10 L384 85 L400 40 L414 55 L640 55 L660 45 L680 62 L698 55 L900 55 L918 30 L936 55 L952 55 L966 10 L984 85 L1000 40 L1014 55 L1200 55"/></svg>
 <div class="wrap">
 <div>
-<p style="margin:0 0 14px;color:var(--red2);font-weight:700;font-size:14px">Online · Liberty Lake, WA · Teams</p>
+<p style="margin:0 0 14px;color:var(--red2);font-weight:700;font-size:14px">Strength · Health · Performance</p>
 <h1><span class="w">Coaching</span> <span class="w" style="animation-delay:.12s">built</span> <span class="w" style="animation-delay:.24s">around</span> <em>you.</em></h1>
 <p class="lead rv">Train with the 2026 World's Strongest Man u80kg champion. A plan for your goals, your schedule and your starting point, built to last well past January.</p>
-<div class="ctas rv"><a class="btn red" href="#" data-cal>Book a free intro call</a><a class="btn" href="#quiz">Find your plan in 30 seconds</a></div>
+<div class="ctas rv"><a class="btn red beat" href="#" data-cal>Book a free intro call</a><a class="btn" href="#quiz">Find your plan in 30 seconds</a></div>
 <div class="stats rv">
 <div><b data-count="2026" data-plain>0</b><span>World's Strongest Man u80kg</span></div>
 <div><b data-count="2024" data-plain>0</b><span>U.S. National Champion</span></div>
 <div><b><span data-count="8">0</span> yrs</b><span>Certified trainer</span></div>
 </div>
 </div>
-<div class="herocard rv"><div class="ph">Homepage video goes here<br>(clip from the podcast or training footage)</div><div class="play"><i>▶</i>Watch: a day of training with Cameron</div></div>
+<div class="herocard rv"><div class="ph"><svg class="bb2" viewBox="0 0 600 130" aria-hidden="true"><rect x="20" y="61" width="560" height="8" rx="4" fill="#fff"/><rect x="58" y="15" width="26" height="100" rx="5" fill="#fff"/><rect x="88" y="27" width="20" height="76" rx="5" fill="#fff"/><rect x="112" y="45" width="10" height="40" rx="3" fill="#fff"/><rect x="516" y="15" width="26" height="100" rx="5" fill="#fff"/><rect x="492" y="27" width="20" height="76" rx="5" fill="#fff"/><rect x="478" y="45" width="10" height="40" rx="3" fill="#fff"/></svg><br>Homepage video goes here<br>(clip from the podcast or training footage)</div><div class="play"><i>▶</i>Watch: a day of training with Cameron</div></div>
 </div>
 </div>
 <div class="marq" aria-hidden="true"><div id="marq"></div></div>
@@ -123,7 +139,9 @@ nav.main a.mob{display:none}
 .card h3{font-size:28px}.card p{color:var(--mute);margin:10px 0 18px}
 .card .go{color:var(--red2);font-weight:600;text-decoration:none}
 .ico{width:46px;height:46px;border-radius:10px;background:rgba(224,57,45,.14);display:grid;place-items:center;margin-bottom:18px}
-.ico svg{width:24px;height:24px;stroke:var(--red2);fill:none;stroke-width:2}
+.ico svg{width:24px;height:24px;stroke:var(--red2);fill:none;stroke-width:2;transform-origin:50% 80%}
+.card.hov:hover .ico svg{animation:curl .9s ease}
+@keyframes curl{30%{rotate:-25deg;scale:1.15}60%{rotate:10deg}100%{rotate:0}}
 </style>
 <div class="sec"><div class="wrap">
 <h2 class="rv">Choose your path</h2><p class="sub rv">Three ways to train with Cameron. Each has its own page with pricing and details.</p>
@@ -137,7 +155,11 @@ nav.main a.mob{display:none}
 <style>
 .quiz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;min-height:360px}
-.qbar{height:6px;background:#2a2c31;border-radius:6px;overflow:hidden;margin-bottom:24px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.qbb{display:flex;align-items:center;gap:4px;height:50px;margin-bottom:18px}
+.qbb .bar{flex:1;height:6px;background:#8d9096;border-radius:3px}
+.qbb s{width:12px;height:42px;border-radius:3px;background:var(--red);animation:plate .45s cubic-bezier(.3,1.6,.5,1) both}
+.qbb.full s{background:var(--gold)}
+@keyframes plate{from{scale:1 0;opacity:0}}
 .qopts{display:grid;gap:10px;margin-top:18px}
 .qopts button{text-align:left;min-height:54px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:#141518;cursor:pointer;transition:all .2s}
 .qopts button:hover{border-color:var(--red);background:#1f1715;transform:translateX(6px)}
@@ -477,7 +499,8 @@ const faqs=[
 ['Do I need to sign anything?','Every client signs a short agreement and waiver before starting.']];
 
 /* ---------- render static lists ---------- */
-$('#marq').innerHTML=(Array(2).fill(['<b>2026</b> World\'s Strongest Man u80kg','<b>2024</b> U.S. National Champion','<b>8</b> years certified','Online coaching','Youth athletes','Sports teams','Liberty Lake, WA']).flat().map(t=>`<span>${t}</span>`).join(''));
+const ICO=['<i><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></i>','<i class="h"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></i>','<i><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14zM5 19l7-7"/></svg></i>'];
+$('#marq').innerHTML=(Array(2).fill(['<b>2026</b> World\'s Strongest Man u80kg','Stronger every week','<b>2024</b> U.S. National Champion','Healthy habits that last','<b>8</b> years certified','Youth athletes','Sports teams','Liberty Lake, WA']).flat().map((t,k)=>`<span>${t}</span>${ICO[k%3]}`).join(''));
 $('#car').innerHTML=reviews.map(([n,r,q])=>`<figure><div class="stars">★★★★★</div><blockquote>"${esc(q)}"</blockquote><figcaption>${n} · ${r}</figcaption></figure>`).join('');
 $('#principles').innerHTML=principles.map(([t,d],i)=>`<div class="card hov rv"><b style="font:800 44px 'Barlow Condensed';color:var(--red2)">${i+1}</b><h3 style="font-size:26px;margin-top:4px">${t}</h3><p style="margin-bottom:0">${d}</p></div>`).join('');
 $('#chapters').innerHTML=principles.map(([t,d],i)=>`<figure style="min-height:260px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#2a1d1b,#17181b)"><div><span class="demo-tag">Chapter ${i+1}</span><h3 style="font-size:34px;margin-top:8px">${t}</h3></div><blockquote style="margin-top:20px">${d}</blockquote></figure>`).join('');
@@ -497,11 +520,11 @@ const watch=()=>$$('.page.on .rv:not(.in), .view .rv:not(.in)').forEach(el=>io.o
 const count=()=>$$('.page.on [data-count]').forEach(el=>{const to=+el.dataset.count;if(RM.matches){el.textContent=to;return}const from=el.hasAttribute('data-plain')?to-40:0;let t0=null;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card.hov');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 
-/* ---------- ember sparks ---------- */
+/* ---------- chalk dust ---------- */
 const cv=$('#sparks'),cx=cv.getContext('2d');let P=[],raf=0;
 const size=()=>{cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio};
-const spawn=()=>({x:Math.random()*cv.width,y:cv.height+10,vx:(Math.random()-.5)*.6*devicePixelRatio,vy:-(0.6+Math.random()*1.8)*devicePixelRatio,r:(0.6+Math.random()*2.2)*devicePixelRatio,l:1});
-const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);if(P.length<90)P.push(spawn());P.forEach(p=>{p.x+=p.vx+Math.sin(p.y/60)*.3;p.y+=p.vy;p.l-=.004;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.r>2.2*devicePixelRatio?'#ffb347':'#ff5a3c';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});P=P.filter(p=>p.l>0&&p.y>-10);raf=requestAnimationFrame(tick)};
+const spawn=()=>({x:Math.random()*cv.width,y:cv.height*(.55+Math.random()*.5),vx:(Math.random()-.5)*.5*devicePixelRatio,vy:-(0.25+Math.random()*.7)*devicePixelRatio,r:(1+Math.random()*3.5)*devicePixelRatio,l:.7+Math.random()*.3});
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);if(P.length<70)P.push(spawn());P.forEach(p=>{p.x+=p.vx+Math.sin(p.y/60)*.3;p.y+=p.vy;p.l-=.004;cx.globalAlpha=Math.max(0,p.l)*.45;cx.fillStyle=p.r>3.6*devicePixelRatio?'#ff7a5c':'#e9e7e3';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});P=P.filter(p=>p.l>0&&p.y>-10);raf=requestAnimationFrame(tick)};
 const sparks=on=>{cancelAnimationFrame(raf);if(on&&!RM.matches){size();tick()}else cx.clearRect(0,0,cv.width,cv.height)};
 addEventListener('resize',()=>cv.offsetWidth&&size());
 RM.addEventListener('change',()=>sparks(cur==='home'));
@@ -512,13 +535,14 @@ const Q=[['What\'s your main goal?',['Get stronger','Lose fat and feel better','
 ['Where do you want to train?',['Online, from my own gym','In person in Liberty Lake','A mix of both']]];
 let qa=[];
 const quiz=()=>{const b=$('#qbox'),i=qa.length;
-if(i<Q.length){b.innerHTML=`<div class="qbar"><i style="width:${i/Q.length*100}%"></i></div><span class="demo-tag">Question ${i+1} of ${Q.length}</span><h3 style="font-size:30px;margin-top:6px">${Q[i][0]}</h3><div class="qopts">${Q[i][1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div>`;b.querySelectorAll('.qopts button').forEach(x=>x.onclick=()=>{qa.push(+x.dataset.k);quiz()});return}
+const pl=n=>'<s></s>'.repeat(n);
+if(i<Q.length){b.innerHTML=`<div class="qbb" aria-hidden="true">${pl(i)}<span class="bar"></span>${pl(i)}</div><span class="demo-tag">Question ${i+1} of ${Q.length} · plates loaded: ${i}</span><h3 style="font-size:30px;margin-top:6px">${Q[i][0]}</h3><div class="qopts">${Q[i][1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div>`;b.querySelectorAll('.qopts button').forEach(x=>x.onclick=()=>{qa.push(+x.dataset.k);quiz()});return}
 let r;if(qa[0]===3)r=['Youth or team training','from $50','Coached strength and speed work built for young athletes and rosters.','#youth'];
 else if(qa[1]===2||qa[0]===1&&qa[1]>0)r=['Coaching + Nutrition','$250/mo','Training plus calorie and macro targets adjusted each week. Best for body-composition goals.','#adults'];
 else if(qa[1]===1||qa[0]===2)r=['Coaching','$200/mo','Direct access to Cameron, weekly calls and form checks on your lifts. Our most popular plan.','#adults'];
 else r=['Programming','$125/mo','A custom monthly program with app tracking and a monthly planning call.','#adults'];
 const inP=qa[2]>0?'<p style="color:#c8cace;margin:0 0 14px">Since you want in-person time, online clients also get a lower in-person rate in Liberty Lake.</p>':'';
-b.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qres"><span class="demo-tag">Cameron recommends</span><h3 style="font-size:36px;margin-top:6px">${r[0]}</h3><div class="price">${r[1]}</div><p style="color:#c8cace">${r[2]}</p>${inP}<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="${CALENDLY}" target="_blank" rel="noopener">Book my intro call</a><a class="btn" href="${r[3]}">See details</a><button class="btn" id="qre">Start over</button></div></div>`;
+b.innerHTML=`<div class="qbb full" aria-hidden="true">${pl(3)}<span class="bar"></span>${pl(3)}</div><div class="qres"><span class="demo-tag">Cameron recommends</span><h3 style="font-size:36px;margin-top:6px">${r[0]}</h3><div class="price">${r[1]}</div><p style="color:#c8cace">${r[2]}</p>${inP}<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="${CALENDLY}" target="_blank" rel="noopener">Book my intro call</a><a class="btn" href="${r[3]}">See details</a><button class="btn" id="qre">Start over</button></div></div>`;
 $('#qre').onclick=()=>{qa=[];quiz()};leads.unshift({n:'Website visitor',src:'Plan finder',s:Q.map((q,k)=>q[1][qa[k]]).join(' · '),rec:r[0],hot:'md'})};
 
 /* ---------- forms ---------- */
@@ -649,6 +673,7 @@ if(h==='portal')renderP();if(h==='coach')renderC();
 sparks(h==='home');if(location.hash.slice(1)!=='quiz')scrollTo(0,0);else $('#quiz').scrollIntoView();
 requestAnimationFrame(()=>{watch();count()})};
 addEventListener('hashchange',route);
+addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;$('.sp').style.setProperty('--sp',(m>0?scrollY/m*100:0)+'%')},{passive:true});
 quiz();route();
 new MutationObserver(()=>watch()).observe($('main'),{childList:true,subtree:true});
 }
